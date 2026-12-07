@@ -144,6 +144,8 @@ BAIRROS = sorted({p["bairro"] for p in PROPS})
 
 # parceiros de serviços (tools/parceiros.json); só os com "ativo": true aparecem
 PARCEIROS = [x for x in json.loads(read("tools/parceiros.json"))["parceiros"] if x.get("ativo", True)]
+# ordem alfabética pelo nome (sem acento e sem diferenciar maiúsculas)
+PARCEIROS.sort(key=lambda x: unicodedata.normalize("NFD", x["nome"]).encode("ascii", "ignore").decode().lower())
 for _x in PARCEIROS:
     assert re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", _x["slug"]), "slug inválido: %s" % _x["slug"]
     assert re.fullmatch(r"55\d{10,11}", _x["whatsapp"]), "whatsapp do parceiro %s: use 55 + DDD + número" % _x["slug"]
