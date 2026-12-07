@@ -1004,8 +1004,7 @@ def bio_page():
 
     # (foto, título, subtítulo, destino, é WhatsApp?, destaque)
     items = [
-        ("c_quem", "Quem sou eu", "Minha trajetória e como trabalho", site("/", "#quemsou"), False, False),
-        ("c_cons", "Consultoria para compra e investimento imobiliário", "Fale comigo no WhatsApp", wa("Gostaria de uma consultoria para comprar ou investir em imóvel."), True, False),
+        ("c_quem", "Consultoria para compra e investimento imobiliário", "Fale comigo no WhatsApp", wa("Gostaria de uma consultoria para comprar ou investir em imóvel."), True, False),
         ("c_aval", "Avalie o seu imóvel", "Avaliação técnica, NBR 14.653", site("/avaliacao.html"), False, False),
         ("c_vend", "Venda seu imóvel comigo", "Fale comigo no WhatsApp", wa("Gostaria de vender meu imóvel."), True, False),
         ("c_ebook", "E-book gratuito: como comprar o imóvel com segurança", "Receba o guia por e-mail", site("/", "#guia"), False, False),
