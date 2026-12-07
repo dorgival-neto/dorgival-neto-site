@@ -1011,10 +1011,11 @@ def bio_page():
         for ic, t, sub, href, is_wa, main in items)
     soc = [("WhatsApp", wa_link("Olá Dorgival! Vim pelo seu Instagram e gostaria de falar com você."), "whatsapp", True),
            ("Instagram", INSTAGRAM, "instagram", True), ("LinkedIn", LINKEDIN, "linkedin", True),
+           ("Meu site", site("/"), "globe", False),
            ("E-mail", "mailto:" + EMAIL, "email", False),
            ("Localização no Google Maps", INVISTA_MAPA, "maps", True)]
     icons = "".join('<a href="%s" aria-label="%s" title="%s"%s>%s</a>' % (
-        h, n, n, ' target="_blank" rel="noopener"' if ext else "", _SVG[k]) for n, h, k, ext in soc)
+        h, n, n, ' target="_blank" rel="noopener"' if ext else "", _SVG.get(k) or _BIO_IC[k]) for n, h, k, ext in soc)
     title = "Dorgival Neto | Corretor e Avaliador Imobiliário em João Pessoa"
     desc = "Atalhos para falar com Dorgival Neto, avaliar ou vender seu imóvel, receber o guia gratuito e conhecer o mercado de João Pessoa."
     script = """<script>
