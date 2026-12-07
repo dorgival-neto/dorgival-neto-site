@@ -66,6 +66,31 @@
         "Transparência total: sem surpresas, você sabe de tudo antes de assinar",
         "Conveniência digital: envio de documentos pelo WhatsApp"
       ]
+    },
+    {
+      "slug": "ambiance",
+      "ativo": true,
+      "nome": "Ambiance",
+      "slogan": "Projeto de interiores • Móveis planejados",
+      "pedido": "conhecer o serviço de projeto de interiores",
+      "categorias": ["Projeto de interiores", "Móveis planejados"],
+      "opcoes": ["Projeto de interiores completo", "Consultoria em interiores", "Móveis planejados", "Indicação de equipes e projeto orçamentário"],
+      "atendimento": "João Pessoa e região",
+      "whatsapp": "5583998433988",
+      "whatsappExibicao": "(83) 99843-3988",
+      "logo": "assets/parceiros/ambiance/logo.jpg",
+      "imagemServicos": "assets/parceiros/ambiance/servicos.jpg",
+      "resumo": "Serviço de projeto de interiores: briefing, levantamento técnico, apresentação do projeto, caderno técnico, especificações de materiais, indicação de equipes, projeto orçamentário, consultoria em interiores e execução dos móveis planejados.",
+      "servicos": [
+        "Briefing",
+        "Levantamento técnico",
+        "Apresentação do projeto",
+        "Caderno técnico",
+        "Especificações de materiais",
+        "Indicações de equipes e projeto orçamentário",
+        "Consultoria em interiores",
+        "Execução dos móveis planejados"
+      ]
     }
   ]
 }

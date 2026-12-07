@@ -725,7 +725,7 @@ def parceiro_page(par):
             {"@type": "ListItem", "position": 3, "name": par["nome"], "item": BASE + path},
         ],
     }]
-    title = "%s — %s em João Pessoa | Parceiro de Dorgival Neto" % (par["nome"], par["slogan"].replace(" • ", ", ").title())
+    title = "%s — %s em João Pessoa | Parceiro de Dorgival Neto" % (par["nome"], par["slogan"].replace(" • ", ", ").title().replace(" De ", " de ").replace(" Da ", " da ").replace(" E ", " e "))
     desc = "%s Atendimento: %s. Chame direto no WhatsApp pela página de parceiros de Dorgival Neto." % (par["resumo"], par["atendimento"])
     return page(title, desc, path, body, js, active="/parceiros/", image=cover, jsonld=ld)
 
