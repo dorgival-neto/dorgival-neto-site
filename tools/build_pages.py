@@ -947,41 +947,50 @@ def privacidade_page():
 
 # ------------------------------------------------------------------ /bio (link da bio do Instagram)
 BIO_CSS = """
-body.bio{background:radial-gradient(1200px 600px at 50% -10%,#2a2417 0%,var(--black) 60%);color:var(--off);min-height:100vh;}
-.bio-wrap{max-width:480px;margin:0 auto;padding:36px 20px 28px;text-align:center;}
-.bio-avatar{width:112px;height:112px;border-radius:50%;margin:0 auto 14px;border:2px solid var(--gold);padding:3px;background:var(--black);}
-.bio-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;}
-.bio h1{font-size:34px;color:var(--off);line-height:1.1;}
-.bio-role{margin:6px 0 0;font-size:13px;color:var(--gold-2);letter-spacing:.04em;}
-.bio-badges{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:14px 0 0;}
-.bio-badges span{font-size:11px;letter-spacing:.08em;border:1px solid rgba(214,179,103,.45);color:var(--gold-2);border-radius:999px;padding:4px 12px;}
-.bio .foot-social{margin:22px 0 26px;}
-.bio-links{display:flex;flex-direction:column;gap:12px;}
-.bio-link{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 18px;border-radius:14px;border:1.5px solid rgba(214,179,103,.55);background:rgba(255,255,255,.03);color:var(--off);transition:background .2s,transform .15s,border-color .2s;}
-.bio-link:hover,.bio-link:focus-visible{background:rgba(214,179,103,.14);border-color:var(--gold);transform:translateY(-1px);outline:none;}
-.bio-link .ic{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:rgba(214,179,103,.14);color:var(--gold);display:flex;align-items:center;justify-content:center;}
-.bio-link .ic svg{width:20px;height:20px;}
-.bio-link b{display:block;font-size:14.5px;font-weight:600;line-height:1.3;}
-.bio-link small{display:block;font-size:12px;color:#a8a7a3;line-height:1.35;margin-top:2px;}
-.bio-link.main{background:var(--gold);border-color:var(--gold);color:var(--black);}
-.bio-link.main .ic{background:rgba(20,20,20,.12);color:var(--black);}
-.bio-link.main small{color:#3c3626;}
-.bio-link.main:hover{background:var(--gold-2);}
-.bio-foot{margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:11.5px;color:#8a8880;}
-.bio-foot div{margin-top:3px;}
+:root{--gold-d:#8a6d2b;--gold-pale:#f5edd6;--line:#e6dcc3}
+body.bio{background:#e9e2cf;margin:0;}
+.bio-wrap{max-width:520px;margin:0 auto;min-height:100vh;background:var(--off);overflow:hidden;box-shadow:0 0 40px rgba(0,0,0,.08);}
+.bio-hero{position:relative;background:var(--gold);height:330px;text-align:center;overflow:hidden;}
+.bio-hero::before{content:'';position:absolute;left:50%;top:34px;width:320px;height:320px;margin-left:-160px;border-radius:50%;background:var(--gold-2);opacity:.55;}
+.bio-hero img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(82%,380px);height:auto;}
+.bio-id{position:relative;margin:-46px 14px 0;background:#fff;border-radius:24px;padding:22px 18px 20px;text-align:center;box-shadow:0 10px 30px rgba(20,20,20,.10);}
+.bio-id h1{font-size:36px;line-height:1.05;margin:0;}
+.bio-role{margin:6px 0 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);font-weight:600;}
+.bio-hook{margin:14px 0 0;font-family:var(--font-display);font-size:23px;line-height:1.2;font-weight:600;color:var(--black);}
+.bio-hook em{font-style:italic;color:var(--gold-d);}
+.bio-sub{margin:8px 0 0;font-size:13px;line-height:1.55;color:var(--gray);}
+.bio-id .foot-social{margin:18px 0 0;gap:12px;}
+.bio-id .foot-social a{width:46px;height:46px;background:var(--gold);border-color:var(--gold);color:var(--black);}
+.bio-id .foot-social a:hover{background:var(--black);color:var(--gold);border-color:var(--black);}
+.bio-links{display:flex;flex-direction:column;gap:12px;padding:22px 14px 8px;}
+.bio-link{position:relative;display:flex;align-items:stretch;min-height:96px;background:var(--gold-pale);border:1px solid var(--line);border-radius:18px;overflow:hidden;color:var(--black);transition:transform .15s,box-shadow .2s;}
+.bio-link:hover,.bio-link:focus-visible{transform:translateY(-2px);box-shadow:0 10px 24px rgba(138,109,43,.22);outline:none;}
+.bio-link .tx{flex:1 1 auto;min-width:0;max-width:64%;padding:14px 4px 14px 16px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1;}
+.bio-link b{font-size:15px;font-weight:600;line-height:1.25;}
+.bio-link small{font-size:12px;line-height:1.35;color:var(--gray);margin-top:3px;}
+.bio-link .ph{position:absolute;right:46px;bottom:0;height:92%;width:auto;max-width:46%;object-fit:contain;object-position:bottom right;}
+.bio-link .go{flex:0 0 46px;width:46px;margin-left:auto;background:var(--gold);display:flex;align-items:center;justify-content:center;color:var(--black);position:relative;z-index:2;}
+.bio-link .go svg{width:20px;height:20px;}
+.bio-link.main{background:var(--black);border-color:var(--black);color:#fff;min-height:78px;}
+.bio-link.main small{color:#cfcdc6;}
+.bio-link.main .tx{max-width:none;}
+.bio-link.main .go{color:var(--black);}
+.bio-about{margin-top:34px;background:var(--gold);padding:0 14px;position:relative;border-radius:30px 30px 0 0;}
+.bio-about .av{width:92px;height:92px;border-radius:50%;background:var(--gold-2);border:4px solid var(--off);margin:-34px auto 0;overflow:hidden;position:relative;}
+.bio-about .av img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;}
+.bio-about .card{background:#fff;border-radius:22px 22px 0 0;margin-top:-30px;padding:42px 20px 24px;text-align:center;}
+.bio-about h2{font-size:28px;line-height:1.1;margin:0;}
+.bio-about p{font-size:14px;line-height:1.65;color:#3b3a37;margin:12px 0 0;}
+.bio-about .quote{font-family:var(--font-display);font-size:20px;font-style:italic;line-height:1.3;color:var(--black);border-left:3px solid var(--gold);padding-left:14px;text-align:left;margin-top:16px;}
+.bio-about .btn{margin-top:18px;}
+.bio-foot{background:var(--gold);padding:18px 14px 26px;text-align:center;font-size:12px;color:var(--black);line-height:1.5;}
+.bio-foot div{margin-top:2px;}
 """
 
 _BIO_IC = {
-    "user": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>',
-    "chart": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 15l4-4 3 3 5-6"/></svg>',
-    "home": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
-    "key": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M16 7l3 3"/></svg>',
-    "book": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M9 8h6"/></svg>',
-    "news": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/></svg>',
-    "quote": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg>',
-    "users": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 11a3 3 0 1 0-3-3"/><circle cx="8" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 14.6c3 .2 6 1.7 6 5.4"/></svg>',
     "globe": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>',
 }
+_BIO_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>'
 
 
 def bio_page():
@@ -993,22 +1002,23 @@ def bio_page():
     def wa(msg):
         return wa_link("Olá Dorgival! Vim pelo seu Instagram. " + msg)
 
-    # (ícone, título, subtítulo, destino, é WhatsApp?, destaque)
+    # (foto, título, subtítulo, destino, é WhatsApp?, destaque)
     items = [
-        ("user", "Quem sou eu", "Conheça minha trajetória e como trabalho", site("/", "#quemsou"), False, False),
-        ("chart", "Consultoria para compra e investimento imobiliário", "Fale comigo no WhatsApp", wa("Gostaria de uma consultoria para comprar ou investir em imóvel."), True, False),
-        ("home", "Avalie o seu imóvel", "Avaliação técnica com base na NBR 14.653", site("/avaliacao.html"), False, False),
-        ("key", "Venda seu imóvel comigo", "Fale comigo no WhatsApp", wa("Gostaria de vender meu imóvel."), True, False),
-        ("book", "E-book gratuito: como comprar o imóvel com segurança", "Receba o guia completo por e-mail", site("/", "#guia"), False, False),
-        ("news", "Notícias e Mercado", "Dados e análises do mercado de João Pessoa", site("/mercado/"), False, False),
-        ("quote", "Depoimentos dos clientes", "O que dizem os clientes que já trabalharam comigo", site("/", "#depoimentos"), False, False),
-        ("users", "Parceiros", "Serviços de confiança para o seu imóvel", site("/parceiros/"), False, False),
-        ("globe", "Acesse meu site", "Imóveis, simulador de investimento e toda a minha estrutura", site("/"), False, True),
+        ("c_quem", "Quem sou eu", "Minha trajetória e como trabalho", site("/", "#quemsou"), False, False),
+        ("c_cons", "Consultoria para compra e investimento imobiliário", "Fale comigo no WhatsApp", wa("Gostaria de uma consultoria para comprar ou investir em imóvel."), True, False),
+        ("c_aval", "Avalie o seu imóvel", "Avaliação técnica, NBR 14.653", site("/avaliacao.html"), False, False),
+        ("c_vend", "Venda seu imóvel comigo", "Fale comigo no WhatsApp", wa("Gostaria de vender meu imóvel."), True, False),
+        ("c_ebook", "E-book gratuito: como comprar o imóvel com segurança", "Receba o guia por e-mail", site("/", "#guia"), False, False),
+        ("c_news", "Notícias e Mercado", "Dados e análises de João Pessoa", site("/mercado/"), False, False),
+        ("c_dep", "Depoimentos dos clientes", "Quem já trabalhou comigo", site("/", "#depoimentos"), False, False),
+        ("c_parc", "Parceiros", "Serviços de confiança para o seu imóvel", site("/parceiros/"), False, False),
+        (None, "Acesse meu site", "Imóveis, simulador de investimento e toda a minha estrutura", site("/"), False, True),
     ]
     links = "\n    ".join(
-        '<a class="bio-link%s" href="%s" data-bio="%s"%s><span class="ic">%s</span><span><b>%s</b><small>%s</small></span></a>' % (
-            " main" if main else "", esc(href), esc(t), ' target="_blank" rel="noopener"' if is_wa else "", _BIO_IC[ic], esc(t), esc(sub))
-        for ic, t, sub, href, is_wa, main in items)
+        '<a class="bio-link%s" href="%s" data-bio="%s"%s><span class="tx"><b>%s</b><small>%s</small></span>%s<span class="go">%s</span></a>' % (
+            " main" if main else "", esc(href), esc(t), ' target="_blank" rel="noopener"' if is_wa else "", esc(t), esc(sub),
+            ('<img class="ph" src="/assets/bio/%s.webp" alt="" loading="lazy">' % ph) if ph else "", _BIO_ARROW)
+        for ph, t, sub, href, is_wa, main in items)
     soc = [("WhatsApp", wa_link("Olá Dorgival! Vim pelo seu Instagram e gostaria de falar com você."), "whatsapp", True),
            ("Instagram", INSTAGRAM, "instagram", True), ("LinkedIn", LINKEDIN, "linkedin", True),
            ("Meu site", site("/"), "globe", False),
@@ -1016,7 +1026,7 @@ def bio_page():
            ("Localização no Google Maps", INVISTA_MAPA, "maps", True)]
     icons = "".join('<a href="%s" aria-label="%s" title="%s"%s>%s</a>' % (
         h, n, n, ' target="_blank" rel="noopener"' if ext else "", _SVG.get(k) or _BIO_IC[k]) for n, h, k, ext in soc)
-    title = "Dorgival Neto | Corretor e Avaliador Imobiliário em João Pessoa"
+    title = "Dorgival Neto | Corretor e Perito Avaliador em João Pessoa"
     desc = "Atalhos para falar com Dorgival Neto, avaliar ou vender seu imóvel, receber o guia gratuito e conhecer o mercado de João Pessoa."
     script = """<script>
 document.addEventListener('click', function (e) {
@@ -1035,15 +1045,27 @@ document.addEventListener('click', function (e) {
 </head>
 <body class="bio">
 <main class="bio-wrap">
-  <div class="bio-avatar"><img src="/assets/bio-avatar.jpg" alt="Dorgival Neto" width="480" height="480"></div>
-  <h1>Dorgival Neto</h1>
-  <p class="bio-role">Corretor · Perito · Avaliador Imobiliário<br>João Pessoa – PB</p>
-  <div class="bio-badges"><span>CRECI 17191-F</span><span>CNAI 52963</span></div>
-  <div class="foot-social">{icons}</div>
+  <header class="bio-hero"><img src="/assets/bio/hero.webp" alt="Dorgival Neto" width="720" height="727"></header>
+  <section class="bio-id">
+    <h1>Dorgival Neto</h1>
+    <p class="bio-role">Corretor e Perito Avaliador</p>
+    <p class="bio-hook">Decisões imobiliárias <em>com técnica</em>, não com pressa.</p>
+    <p class="bio-sub">Compre, venda ou invista em João Pessoa sem pagar caro e sem correr risco, com avaliação técnica e acompanhamento do início ao fim.</p>
+    <div class="foot-social">{icons}</div>
+  </section>
   <nav class="bio-links" aria-label="Atalhos">
     {links}
   </nav>
-  <div class="bio-foot"><div>© Dorgival Neto Negócios Imobiliários Ltda.</div><div>CRECI 17191-F | CNAI 52963</div><div>Todos os direitos reservados.</div></div>
+  <section class="bio-about">
+    <div class="av"><img src="/assets/bio/c_quem.webp" alt="" loading="lazy"></div>
+    <div class="card">
+      <h2>Quem sou eu</h2>
+      <p>Administrador, Especialista em Negócios e Empreendimentos Imobiliários e Perito Avaliador (CNAI). Mais de 12 anos de gestão corporativa, passagem pela Caixa Econômica Federal e hoje no time de lançamentos da Invista Imóveis, em João Pessoa.</p>
+      <p class="quote">Não vendo imóveis. Ajudo pessoas a tomar a decisão certa sobre o maior patrimônio da vida delas.</p>
+      <a class="btn btn-gold" href="{site("/", "#quemsou")}" data-bio="Conhecer minha trajetória">Conhecer minha trajetória</a>
+    </div>
+  </section>
+  <footer class="bio-foot"><div>© Dorgival Neto Negócios Imobiliários Ltda.</div><div>CRECI 17191-F | CNAI 52963</div><div>Todos os direitos reservados.</div></footer>
 </main>
 {CORE_JS}
 {script}
